@@ -1,0 +1,17 @@
+# Données brutes et intermédiaires (jamais dans Git)
+data/
+*.parquet
+
+# Python et Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Système
+.DS_Store
+Thumbs.db
