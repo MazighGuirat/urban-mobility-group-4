@@ -1,0 +1,72 @@
+== Physical Plan ==
+AdaptiveSparkPlan (12)
++- Project (11)
+   +- SortMergeJoin Inner (10)
+      :- Sort (4)
+      :  +- Exchange (3)
+      :     +- Filter (2)
+      :        +- Scan parquet  (1)
+      +- Sort (9)
+         +- Exchange (8)
+            +- Project (7)
+               +- Filter (6)
+                  +- Scan csv  (5)
+
+
+(1) Scan parquet 
+Output [19]: [VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, PULocationID#85371, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383]
+Batched: true
+Location: InMemoryFileIndex [file:/kaggle/working/data/processed/yellow_clean]
+PushedFilters: [IsNotNull(PULocationID)]
+ReadSchema: struct<VendorID:int,tpep_pickup_datetime:timestamp,tpep_dropoff_datetime:timestamp,passenger_count:double,trip_distance:double,RatecodeID:double,PULocationID:int,DOLocationID:int,payment_type:int,fare_amount:double,tip_amount:double,tolls_amount:double,total_amount:double,source_file:string,duration_min:double,pickup_date:date,pickup_hour:int,dow:int,pickup_month:string>
+
+(2) Filter
+Input [19]: [VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, PULocationID#85371, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383]
+Condition : isnotnull(PULocationID#85371)
+
+(3) Exchange
+Input [19]: [VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, PULocationID#85371, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383]
+Arguments: hashpartitioning(PULocationID#85371, 16), ENSURE_REQUIREMENTS, [plan_id=40233]
+
+(4) Sort
+Input [19]: [VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, PULocationID#85371, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383]
+Arguments: [PULocationID#85371 ASC NULLS FIRST], false, 0
+
+(5) Scan csv 
+Output [2]: [LocationID#85359, Zone#85361]
+Batched: false
+Location: InMemoryFileIndex [file:/kaggle/input/datasets/mazighguirat/taxi-zone-lookup/taxi_zone_lookup.csv]
+PushedFilters: [IsNotNull(LocationID)]
+ReadSchema: struct<LocationID:int,Zone:string>
+
+(6) Filter
+Input [2]: [LocationID#85359, Zone#85361]
+Condition : isnotnull(LocationID#85359)
+
+(7) Project
+Output [2]: [LocationID#85359 AS PULocationID#85363, Zone#85361]
+Input [2]: [LocationID#85359, Zone#85361]
+
+(8) Exchange
+Input [2]: [PULocationID#85363, Zone#85361]
+Arguments: hashpartitioning(PULocationID#85363, 16), ENSURE_REQUIREMENTS, [plan_id=40234]
+
+(9) Sort
+Input [2]: [PULocationID#85363, Zone#85361]
+Arguments: [PULocationID#85363 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [PULocationID#85371]
+Right keys [1]: [PULocationID#85363]
+Join type: Inner
+Join condition: None
+
+(11) Project
+Output [20]: [PULocationID#85371, VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383, Zone#85361]
+Input [21]: [VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, PULocationID#85371, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383, PULocationID#85363, Zone#85361]
+
+(12) AdaptiveSparkPlan
+Output [20]: [PULocationID#85371, VendorID#85365, tpep_pickup_datetime#85366, tpep_dropoff_datetime#85367, passenger_count#85368, trip_distance#85369, RatecodeID#85370, DOLocationID#85372, payment_type#85373, fare_amount#85374, tip_amount#85375, tolls_amount#85376, total_amount#85377, source_file#85378, duration_min#85379, pickup_date#85380, pickup_hour#85381, dow#85382, pickup_month#85383, Zone#85361]
+Arguments: isFinalPlan=false
+
+
