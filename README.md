@@ -13,7 +13,6 @@ Dépôt : `urban-mobility-group-4` · Notebook : `notebooks/Urban_Mobility_Group
 | B | Mekid Aissa | Tasks 4–6 |
 | C | Halouane Hicham | Tasks 7–9 |
 
-Groupe de trois : Halouane Hicham prend en charge les Tasks 7, 8 et 9.
 
 ## Scénario
 
